@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   docker-build:
+    name: Build Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -37,6 +38,5 @@ jobs:
           context: .
           push: ${{ github.event_name == 'push' }}
           tags: ghcr.io/${{ github.repository_owner }}/docker-cache-repo:latest
-          cache-from: type=registry,ref=ghcr.io/${{ github.repository }}:buildcache
-          cache-to: type=registry,ref=ghcr.io/${{ github.repository }}:buildcache,mode=max
-
+          cache-from: type=registry,ref=ghcr.io/${{ github.repository_owner }}/docker-cache-repo:buildcache
+          cache-to: type=registry,ref=ghcr.io/${{ github.repository_owner }}/docker-cache-repo:buildcache,mode=max
